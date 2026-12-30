@@ -38,14 +38,18 @@ public_users.get('/author/:author',function (req, res) {
 // Get all books based on title
 public_users.get('/title/:title',function (req, res) {
  //Write your code here
- return res.status(300).json({message: "Yet to be implemented"});
+ const keys = Object.keys(books)
+ let token = keys.filter( key => books[key].title === req.params.title);
+ res.send(token.map(key => books[key]));
 });
 
 
 //  Get book review
 public_users.get('/review/:isbn',function (req, res) {
  //Write your code here
- return res.status(300).json({message: "Yet to be implemented"});
+ //return res.status(300).json({message: "Yet to be implemented"});
+ //let token = books.filter((book) => book.isbn === req.params.isbn);
+ res.send(books[req.params.isbn][2]);
 });
 
 
