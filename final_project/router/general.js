@@ -33,14 +33,9 @@ public_users.get('/author/:author',function (req, res) {
  //Write your code here
  //return res.status(300).json({message: "Yet to be implemented"});
  const keys = Object.keys(books)
- let filtered = [];
- //filter(key => scores[key] >= 50);
- Object.entries(keys).forEach(([isbn, book]) => {
-    if(book.author === (req.params.author)){
-        filtered.push(isbn);
-    }
-  });
-  let token = 
+ let token = keys.filter( key => books[key].author === req.params.author);
+ //const adultNames = Object.keys(userAges).filter(key => userAges[key] >= 18);
+ //Object.entries(userAges).filter(([key, value]) => value >= 18)
  res.send(token);
 });
 
