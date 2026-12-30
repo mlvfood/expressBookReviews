@@ -15,8 +15,7 @@ public_users.post("/register", (req,res) => {
 
 // Get the book list available in the shop
 public_users.get('/',function (req, res) {
- //Write your code here
- //return res.status(300).json({message: "Yet to be implemented"});
+//Write your code here
  return res.status(300).json(JSON.stringify({books},null,4));
 });
 
@@ -24,19 +23,15 @@ public_users.get('/',function (req, res) {
 // Get book details based on ISBN
 public_users.get('/isbn/:isbn',function (req, res) {
  //Write your code here
- //return res.status(300).json({message: "Yet to be implemented"});
  res.send(books[req.params.isbn]);
 });
 
  // Get book details based on author
 public_users.get('/author/:author',function (req, res) {
  //Write your code here
- //return res.status(300).json({message: "Yet to be implemented"});
  const keys = Object.keys(books)
  let token = keys.filter( key => books[key].author === req.params.author);
- //const adultNames = Object.keys(userAges).filter(key => userAges[key] >= 18);
- //Object.entries(userAges).filter(([key, value]) => value >= 18)
- res.send(token);
+ res.send(token.map(key => books[key]));
 });
 
 
